@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rüya, Burç, Fal & Mesaj PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px 12px 95px 12px;font-family:'Segoe UI',sans-serif;color:#f8fafc;min-height:100vh;background:linear-gradient(-45deg,#0f172a,#3b0764,#1e1b4b,#831843,#064e3b);background-size:400% 400%;animation:bg 14s ease infinite}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.w{max-width:920px;margin:0 auto}
+.top{background:rgba(15,23,42,.92);border:1.5px solid #c084fc;border-radius:14px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#a855f7,#ec4899,#f59e0b);border-radius:20px;padding:18px;text-align:center;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.tb{padding:11px 8px;border-radius:14px;border:1px solid #475569;background:rgba(15,23,42,.92);color:#e2e8f0;font-weight:800;font-size:13px;cursor:pointer}
+.tb.on{background:linear-gradient(90deg,#ec4899,#8b5cf6,#06b6d4);color:#fff;border-color:#fff}
+.card{background:rgba(15,23,42,.94);border:1px solid #a855f7;border-radius:18px;padding:16px}
+.pn{display:none}.pn.on{display:block}
+textarea,input,select{width:100%;padding:11px;border-radius:12px;border:1px solid #475569;background:#090d16;color:#fff;font-size:14px;margin-bottom:10px}
+.ab{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ch{background:#1e293b;border:1px solid #475569;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px}
+.bb{padding:10px 6px;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.out{margin-top:12px;padding:14px;border-radius:14px;background:#090d16;border:1.5px solid #38bdf8;line-height:1.65;display:none}
+.mc{background:#090d16;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:10px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.fbox{background:#090d16;border:1.5px dashed #a855f7;border-radius:14px;padding:10px;text-align:center}
+.fbox img{max-width:100%;max-height:110px;border-radius:8px;margin-top:6px;display:none}
+.rd{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(9,13,22,.97);border-top:1.5px solid #ec4899;padding:8px 12px}
+.ri{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ri select{width:auto;margin:0;padding:5px 8px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div>🌹 <strong>Rüya, Burç, Fal &amp; Mesaj PRO ULTRA</strong></div>
+    <div style="display:flex;gap:8px">
+      <button type="button" onclick="renkDegis()" style="background:#8b5cf6;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer">🎨 Tema</button>
+      <button type="button" onclick="speechSynthesis.cancel()" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer">🔇 Sustur</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 style="margin:0 0 6px 0;font-size:23px">✨ Rüya, Burç, Fal &amp; Mesaj Dünyası PRO</h1>
+    <p style="margin:0;font-size:13px">Kapsamlı Rüya Tabiri, Gerçek Astroloji, 3 Açılı Kahve Falı, Dev Mesaj Arşivi, Sağlık &amp; Canlı Radyo</p>
+  </div>
+  <div class="tabs">
+    <button type="button" class="tb on" onclick="ac('p0',this)">🌙 Rüya Tabiri</button>
+    <button type="button" class="tb" onclick="ac('p1',this)">♈ Günlük Burç</button>
+    <button type="button" class="tb" onclick="ac('p2',this)">☕ Kahve Falı</button>
+    <button type="button" class="tb" onclick="ac('p3',this)">💌 Hazır Mesajlar</button>
+    <button type="button" class="tb" onclick="ac('p4',this)">❤️ Aşk Uyumu</button>
+    <button type="button" class="tb" onclick="ac('p5',this)">😂 Espri &amp; Spiker</button>
+    <button type="button" class="tb" onclick="ac('p6',this)">🩺 Sağlık</button>
+  </div>
+  <div class="card">
+    <div class="pn on" id="p0">
+      <h2 style="margin-top:0">🌙 Kapsamlı Rüya Tabiri Sözlüğü</h2>
+      <div class="row" id="rchips"></div>
+      <textarea id="ri" rows="3" placeholder="Rüyanızda gördüğünüz tüm detayları yazın..."></textarea>
+      <button type="button" class="ab" onclick="ry()">🔮 Detaylı Rüya Yorumla</button>
+      <div class="out" id="ro"></div>
+    </div>
+
+    <div class="pn" id="p1">
+      <h2 style="margin-top:0">♈ Gerçek Astroloji &amp; Günlük Burç</h2>
+      <input type="date" id="bdate">
+      <button type="button" onclick="burcBul()" class="ab" style="margin-bottom:12px;background:#06b6d4;color:#052e16">✨ Doğum Tarihimden Burcumu Bul &amp; Yorumla</button>
+      <div class="bg" id="bg"></div>
+      <div class="out" id="bo"></div>
+    </div>
+
+    <div class="pn" id="p2">
+      <h2 style="margin-top:0">☕ 3 Açılı Fotoğraflı Canlı Kahve Falı</h2>
+      <div class="fgrid">
+        <div class="fbox"><strong>1️⃣ Fincan İçi</strong><input type="file" accept="image/*" onchange="onizle(this,'img1')"><img id="img1"></div>
+        <div class="fbox"><strong>2️⃣ Fincan Yanı</strong><input type="file" accept="image/*" onchange="onizle(this,'img2')"><img id="img2"></div>
+        <div class="fbox"><strong>3️⃣ Fincan Altı (Tabak)</strong><input type="file" accept="image/*" onchange="onizle(this,'img3')"><img id="img3"></div>
+      </div>
+      <select id="fn">
+        <option value="Genel, Aşk &amp; Kısmet">Niyet: Genel, Aşk &amp; Kısmet</option>
+        <option value="Aşk &amp; İlişki">Niyet: Aşk &amp; İlişki</option>
+        <option value="İş, Para &amp; Kariyer">Niyet: İş, Para &amp; Kariyer</option>
+      </select>
+      <button type="button" class="ab" onclick="fb()">☕ Fincan Fotoğraflarını Yorumla</button>
+      <div class="out" id="fo"></div>
+    </div>
+
+    <div class="pn" id="p3">
+      <h2 style="margin-top:0">💌 Dev Hazır Mesaj Arşivi</h2>
+      <input type="text" id="msSearch" oninput="mAra()" placeholder="🔍 Mesajlarda ara...">
+      <div class="row" id="mk"></div>
+      <div id="ml"></div>
+    </div>
+
+    <div class="pn" id="p4">
+      <h2 style="margin-top:0">❤️ İsim &amp; Doğum Tarihi Aşk Uyumu</h2>
+      <input type="text" id="a1" placeholder="Senin Adın...">
+      <input type="date" id="d1">
+      <input type="text" id="a2" placeholder="Sevdiğinin Adı...">
+      <input type="date" id="d2">
+      <button type="button" class="ab" onclick="ah()">❤️ Aşk &amp; Burç Uyumunu Hesapla</button>
+      <div class="out" id="ao"></div>
+    </div>
+
+    <div class="pn" id="p5">
+      <h2 style="margin-top:0">😂 Komedi &amp; Canlı Sesli Spiker</h2>
+      <div id="espriKutu" style="padding:15px;border-radius:14px;background:#090d16;border:1.5px solid #f59e0b;font-size:16px;margin-bottom:12px"></div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer">
+        <input type="checkbox" id="autoEspri" style="width:auto;margin:0"> 🔄 Otomatik Peş Peşe Oku
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ab" style="flex:1" onclick="yeniEspri(false)">🎲 Yeni Espri</button>
+        <button type="button" class="ab" style="flex:1;background:linear-gradient(90deg,#f59e0b,#ef4444)" onclick="spikerEspri()">🎙️ Spiker Okusun</button>
+        <button type="button" class="ab" style="flex:1;background:#22c55e;color:#052e16" onclick="espriWa()">💬 WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="pn" id="p6">
+      <h2 style="margin-top:0">🩺 Pratik Sağlık &amp; Bitki Çayı Rehberi</h2>
+      <p style="font-size:12px;color:#fbbf24;margin-top:0">⚠️ Genel bilgilendirme amaçlıdır; ciddi şikayetlerde doktora başvurun.</p>
+      <div class="row" id="schips"></div>
+      <div class="out" id="so"></div>
+    </div>
+  </div>
+</div>
+
+<div class="rd">
+  <div class="ri">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <strong style="color:#f472b6">📻 RADYO:</strong>
+      <select id="rs" onchange="rd()">
+        <option value="https://streamtheworld.com">JoyTürk</option>
+        <option value="https://streamtheworld.com">Süper FM</option>
+        <option value="https://streamtheworld.com">Metro FM</option>
+        <option value="https://streamtheworld.com">Joy FM</option>
+      </select>
+      <button type="button" id="rp" onclick="rt()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:5px 12px;font-weight:800;cursor:pointer">▶ Dinle</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span>🔊</span>
+      <input type="range" min="0" max="100" value="80" oninput="document.getElementById('au').volume=this.value/100" style="width:65px;margin:0">
+    </div>
+  </div>
+  <audio id="au"></audio>
+</div>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(9,13,22,.97);border-top:1.5px solid #ec4899;padding:8px 12px"><div style="max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong style="color:#f472b6">📻 RADYO:</strong><select id="rs" onchange="rd()" style="width:auto;margin:0;padding:5px 8px"><option value="https://streamtheworld.com">JoyTürk</option><option value="https://streamtheworld.com">Süper FM</option><option value="https://streamtheworld.com">Metro FM</option><option value="https://streamtheworld.com">Joy FM</option></select><button type="button" id="rp" onclick="rt()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">▶ Radyo</button><button type="button" id="sp24" onclick="toggle24()" style="background:#f59e0b;color:#052e16;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">🎙️ 7/24 Spiker: KAPALI</button></div><div style="display:flex;align-items:center;gap:6px"><span>🔊</span><input type="range" min="0" max="100" value="80" oninput="document.getElementById('au').volume=this.value/100" style="width:65px;margin:0"></div></div><audio id="au"></audio></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(9,13,22,.97);border-top:1.5px solid #ec4899;padding:8px 12px"><div style="max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong style="color:#f472b6">📻 RADYO:</strong><select id="rs" onchange="rd()" style="width:auto;margin:0;padding:5px 8px"><option value="https://streamtheworld.com">JoyTürk</option><option value="https://streamtheworld.com">Süper FM</option><option value="https://streamtheworld.com">Metro FM</option><option value="https://streamtheworld.com">Joy FM</option></select><button type="button" id="rp" onclick="rt()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">▶ Radyo</button><button type="button" id="sp24" onclick="toggle24()" style="background:#f59e0b;color:#052e16;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">🎙️ 7/24 Spiker: KAPALI</button></div><div style="display:flex;align-items:center;gap:6px"><span>🔊</span><input type="range" min="0" max="100" value="80" oninput="document.getElementById('au').volume=this.value/100" style="width:65px;margin:0"></div></div><audio id="au"></audio></div><script src="app.js"></script><script src="spiker_data.js"></script><script src="ruya_engine.js"></script><script src="dogrulama.js"></script><script src="ruya_detay.js"></script><script src="canli_motor.js"></script><script src="ht_astroloji.js"></script><script src="ai_panel.js"></script><script src="kardes_site.js"></script><script src="ezan_vakitleri.js"></script><script src="spiker_radyo.js"></script></body></html>
+
+
+

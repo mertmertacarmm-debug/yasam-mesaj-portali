@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canlı Nöbetçi Eczane Rehberi</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#022c22,#064e3b,#0f172a);color:#fff;min-height:100vh;padding:16px}
+.wrap{max-width:860px;margin:0 auto}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.nav a{text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:13px}
+.hero{background:linear-gradient(90deg,#059669,#0d9488);padding:20px;border-radius:18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(5,150,105,.3)}
+.card{background:rgba(15,23,42,.9);border:1px solid #10b981;border-radius:16px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input{flex:1;min-width:150px;padding:11px;border-radius:10px;border:1px solid #34d399;background:#022c22;color:#fff;font-size:14px}
+button{background:#10b981;color:#022c22;border:none;border-radius:10px;padding:11px 18px;font-weight:900;cursor:pointer}
+.item{background:#022c22;border:1px solid #059669;border-radius:12px;padding:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/" style="background:#a855f7;color:#fff">🌙 Rüya & Burç Portalına Dön</a>
+    <a href="/akaryakit.html" style="background:#f59e0b;color:#052e16">⛽ Akaryakıt Fiyatları</a>
+  </div>
+  <div class="hero">
+    <h1 style="margin:0;font-size:24px">💊 Canlı Nöbetçi Eczane Sorgulama</h1>
+    <p style="margin:6px 0 0 0;opacity:.9">İl ve ilçe seçerek bugünün açık nöbetçi eczanelerini, telefonlarını ve adreslerini anlık görüntüleyin.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input id="il" value="Bursa" placeholder="İl (Örn: Bursa)">
+      <input id="ilce" value="İnegöl" placeholder="İlçe (Örn: İnegöl)">
+      <button onclick="eczaneAra()">🔍 Nöbetçi Eczaneleri Getir</button>
+    </div>
+    <div id="sonuc">Yükleniyor...</div>
+  </div>
+</div>
+<script>
+async function eczaneAra(){
+  const il=document.getElementById('il').value.trim()||'Bursa';
+  const ilce=document.getElementById('ilce').value.trim()||'İnegöl';
+  const s=document.getElementById('sonuc');
+  s.innerHTML='⏳ '+il+' / '+ilce+' için canlı nöbetçi eczaneler sorgulanıyor...';
+  try{
+    const r=await fetch('/api/eczane?il='+encodeURIComponent(il)+'&ilce='+encodeURIComponent(ilce));
+    const d=await r.json();
+    if(d&&d.ok&&d.liste&&d.liste.length){
+      s.innerHTML='<b style="color:#34d399">✅ '+d.il+' / '+d.ilce+' Nöbetçi Eczaneleri ('+d.liste.length+' Adet):</b>';
+      d.liste.forEach(e=>{
+        const div=document.createElement('div');
+        div.className='item';
+        div.innerHTML='<div style="font-size:17px;font-weight:800;color:#6ee7b7">🏥 '+e.ad+'</div><div style="margin:6px 0;color:#e2e8f0;font-size:14px">📍 '+e.adres+'</div>'+(e.tel?'<a href="tel:'+e.tel+'" style="display:inline-block;background:#10b981;color:#022c22;padding:6px 12px;border-radius:8px;font-weight:800;text-decoration:none;font-size:13px">📞 Ara: '+e.tel+'</a>':'');
+        s.appendChild(div);
+      });
+    }else{
+      s.innerHTML='⚠️ Bu ilçe için şu an canlı kayıt alınamadı. İl adını kontrol edip tekrar deneyin.';
+    }
+  }catch(e){s.innerHTML='Bağlantı hatası.';}
+}
+eczaneAra();
+</script>
+</body>
+</html>

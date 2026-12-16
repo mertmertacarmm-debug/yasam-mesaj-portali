@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canlı Akaryakıt Fiyatları</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#271705,#451a03,#0f172a);color:#fff;min-height:100vh;padding:16px}
+.wrap{max-width:860px;margin:0 auto}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.nav a{text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:13px}
+.hero{background:linear-gradient(90deg,#d97706,#ea580c);padding:20px;border-radius:18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(217,119,6,.3)}
+.card{background:rgba(15,23,42,.9);border:1px solid #f59e0b;border-radius:16px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input{flex:1;min-width:150px;padding:11px;border-radius:10px;border:1px solid #fbbf24;background:#271705;color:#fff;font-size:14px}
+button{background:#f59e0b;color:#271705;border:none;border-radius:10px;padding:11px 18px;font-weight:900;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.box{background:#271705;border:1px solid #d97706;border-radius:12px;padding:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/" style="background:#a855f7;color:#fff">🌙 Rüya & Burç Portalına Dön</a>
+    <a href="/nobetci.html" style="background:#10b981;color:#022c22">💊 Nöbetçi Eczane</a>
+  </div>
+  <div class="hero">
+    <h1 style="margin:0;font-size:24px">⛽ Canlı Akaryakıt Pompa Fiyatları</h1>
+    <p style="margin:6px 0 0 0;opacity:.95">Şehir seçerek güncel Benzin, Motorin (Mazot) ve LPG litre fiyatlarını anlık takip edin.</p>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input id="sehir" value="Bursa" placeholder="Şehir (Örn: Bursa, İstanbul, Ankara)">
+      <button onclick="yakitAra()">⛽ Güncel Fiyatları Getir</button>
+    </div>
+    <div id="fiyatAlani">Yükleniyor...</div>
+  </div>
+</div>
+<script>
+async function yakitAra(){
+  const il=document.getElementById('sehir').value.trim()||'Bursa';
+  const f=document.getElementById('fiyatAlani');
+  f.innerHTML='⏳ '+il+' için canlı akaryakıt fiyatları çekiliyor...';
+  try{
+    const r=await fetch('/api/akaryakit?il='+encodeURIComponent(il));
+    const d=await r.json();
+    if(d&&d.ok){
+      f.innerHTML='<b style="color:#fbbf24">📍 '+d.il+' Güncel Pompa Fiyatları:</b><div class="grid"><div class="box"><div style="color:#fde68a;font-size:13px">⛽ Kurşunsuz Benzin</div><div style="font-size:22px;font-weight:900;color:#fbbf24;margin-top:6px">'+d.benzin+' TL</div></div><div class="box"><div style="color:#fde68a;font-size:13px">🚛 Motorin (Mazot)</div><div style="font-size:22px;font-weight:900;color:#38bdf8;margin-top:6px">'+d.motorin+' TL</div></div><div class="box"><div style="color:#fde68a;font-size:13px">🔥 Otogaz (LPG)</div><div style="font-size:22px;font-weight:900;color:#34d399;margin-top:6px">'+d.lpg+' TL</div></div></div>';
+    }else{
+      f.innerHTML='⚠️ Şehir fiyatı şu an alınamadı, lütfen şehir adını kontrol edin.';
+    }
+  }catch(e){f.innerHTML='Bağlantı hatası.';}
+}
+yakitAra();
+</script>
+</body>
+</html>
