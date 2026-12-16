@@ -79,16 +79,16 @@ const bg=document.getElementById("bg");BC.forEach(([a,y])=>{const b=document.cre
 function fb(){const f=["? Fincan ortas?nda ayd?nl?k uzun bir yol ve y?ld?z var! Bekledi?in haber kap?da.","? Fincan kenar?nda ku? g?r?n?yor; uzaktan sevin?li bir telefon gelecek.","? Taba🌹nda berrak akarsu ve kalp var; günül ve k?smet kap?lar?n a🌹l?yor."];const o=document.getElementById("fo");o.style.display="block";o.textContent=f[Math.floor(Math.random()*f.length)];}
 const MS={
 "\🕌 Hay\u0131rl\u0131 Cumalar":[
-"Rabbim bu m\u00fcbarek Cuma g\u00fcn\u00fc h\u00fcrmetine hay\u0131rl\u0131 dualar\u0131m\u0131z\u0131 kabul eylesin. Cuman\u0131z m\u00fcbarek olsun \🕌\U0001f932",
-"G\u00f6n\u00fcller duada birle\u015fince Cumalar g\u00fczelle\u015fir. Evinize bereket, kalbinize huzur dolsun. Hay\u0131rl\u0131 Cumalar \U0001f339"
+"Rabbim bu m\u00fcbarek Cuma g\u00fcn\u00fc h\u00fcrmetine hay\u0131rl\u0131 dualar\u0131m\u0131z\u0131 kabul eylesin. Cuman\u0131z m\u00fcbarek olsun \🕌\🤲",
+"G\u00f6n\u00fcller duada birle\u015fince Cumalar g\u00fczelle\u015fir. Evinize bereket, kalbinize huzur dolsun. Hay\u0131rl\u0131 Cumalar \🌹"
 ],
 "\u2600\ufe0f G\u00fcnayd\u0131n":[
 "G\u00fcnayd\u0131n! Yeni g\u00fcn sana sa\u011fl\u0131k, huzur, bereket ve mutluluk getirsin \u2600\ufe0f",
-"Sabah\u0131n \u0131\u015f\u0131\u011f\u0131 g\u00f6nl\u00fcne do\u011fsun, bug\u00fcn tuttu\u011fun her i\u015f rast gitsin. G\u00fcnayd\u0131n! \U0001f33c"
+"Sabah\u0131n \u0131\u015f\u0131\u011f\u0131 g\u00f6nl\u00fcne do\u011fsun, bug\u00fcn tuttu\u011fun her i\u015f rast gitsin. G\u00fcnayd\u0131n! \🌼"
 ],
 "\u2728 Kandil & Bayram":[
 "Bu m\u00fcbarek gecenin feyzi \u00fczerinize olsun, dualar\u0131n\u0131z kabul olsun. Hay\u0131rl\u0131 Kandiller \🕌\u2728",
-"Sevdiklerinizle sa\u011fl\u0131k ve huzur dolu nice bayramlara. \u0130yi Bayramlar \U0001f36c\U0001f338"
+"Sevdiklerinizle sa\u011fl\u0131k ve huzur dolu nice bayramlara. \u0130yi Bayramlar \🍬\🌸"
 ],
 "\u2764\ufe0f Sevgili & A\u015fk":[
 "Sen benim her sabah uyand\u0131\u011f\u0131mda \u015f\u00fckretti\u011fim en g\u00fczel sebebimsin. Seni \u00e7ok seviyorum \u2764\ufe0f",
@@ -96,11 +96,11 @@ const MS={
 ],
 "\🌙 \u0130yi Geceler":[
 "G\u00fcn\u00fcn yorgunlu\u011fu geride kals\u0131n, y\u0131ld\u0131zlar uykuna e\u015flik etsin. \u0130yi geceler \🌙\u2728",
-"Huzur dolu bir uyku ve tatl\u0131 r\u00fcyalar seninle olsun. Allah rahatl\u0131k versin, iyi geceler \U0001f30c\U0001f4ab"
+"Huzur dolu bir uyku ve tatl\u0131 r\u00fcyalar seninle olsun. Allah rahatl\u0131k versin, iyi geceler \🌌\💫"
 ]
 };
 const mk=document.getElementById("mk"),ml=document.getElementById("ml");
-function mAc(k){ml.innerHTML="";(MS[k]||[]).forEach(tx=>{const c=document.createElement("div");c.className="mc";c.innerHTML=`<div style="margin-bottom:8px">${tx}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='\U0001f4cb Kopyaland?'" data-t="${tx}" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer">\U0001f4cb Kopyala</button><a href="https://whatsapp.com{encodeURIComponent(tx)}" target="_blank" style="background:#22c55e;color:#052e16;border-radius:8px;padding:6px 11px;font-weight:800;font-size:12px;text-decoration:none">💬 WhatsApp</a></div>`;ml.appendChild(c);});}
+function mAc(k){ml.innerHTML="";(MS[k]||[]).forEach(tx=>{const c=document.createElement("div");c.className="mc";c.innerHTML=`<div style="margin-bottom:8px">${tx}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='\📋 Kopyaland?'" data-t="${tx}" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer">\📋 Kopyala</button><a href="https://whatsapp.com{encodeURIComponent(tx)}" target="_blank" style="background:#22c55e;color:#052e16;border-radius:8px;padding:6px 11px;font-weight:800;font-size:12px;text-decoration:none">💬 WhatsApp</a></div>`;ml.appendChild(c);});}
 Object.keys(MS).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="ch";b.textContent=k;b.onclick=()=>mAc(k);mk.appendChild(b);});mAc("🕌 Hayırlı Cumalar");
 function ah(){const x=(document.getElementById("a1").value||"").trim(),y=(document.getElementById("a2").value||"").trim();if(!x||!y)return alert("?ki ismi de yaz?n!");const s=79+((x.length*7+y.length*13)%21);const o=document.getElementById("ao");o.style.display="block";o.innerHTML=`<strong style="color:#f472b6;font-size:18px">🌹 %${s} M?kemmel Uyum!</strong><br>${x} ve ${y} aras?ndaki enerji ?ok y?ksek! 🌹`;}
 let rc=false;function rt(){const a=document.getElementById("au"),b=document.getElementById("rp");if(!rc){a.src=document.getElementById("rs").value;a.play().then(()=>{rc=true;b.textContent="⏸ Durdur";b.style.background="#ef4444";b.style.color="#fff";}).catch(()=>alert("Ba?ka kanal se?in."));}else{a.pause();rc=false;b.textContent="▶ Dinle";b.style.background="#22c55e";b.style.color="#052e16";}}
