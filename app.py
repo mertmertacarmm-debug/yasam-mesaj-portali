@@ -4,7 +4,7 @@ import socketserver
 
 PORT = int(os.environ.get("PORT", 8090))
 
-HTML = """<!DOCTYPE html>
+HTML = r"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
@@ -52,7 +52,7 @@ HTML = """<!DOCTYPE html>
 
 <div style="max-width:860px;margin:10px auto 0 auto;background:linear-gradient(90deg,#312e81,#6d28d9,#312e81);border:1.5px solid #c4b5fd;color:#fff;padding:8px 14px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px">
   <span>?? <strong>R?ya Tabirleri, Bur? &amp; Haz?r Mesajlar</strong> Cebinizde!</span>
-  <button type="button" onclick="alert('Telefonunuzun taray?c? men?s?nden (? veya Payla?) Ana Ekrana Ekle se?ene?ine dokunarak uygulama gibi kurabilirsiniz!')" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-weight:800;font-size:12.5px;cursor:pointer">?? Uygulamay? ?ndir / Kur</button>
+  <button type="button" onclick="alert('Telefonunuzun taray?c? men?s?nden (? veya Payla?) Ana Ekrana Ekle se?ene?ine dokunarak uygulama gibi kurabilirsiniz!')" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-weight:800;font-size:12.5px;cursor:pointer">⬇️ Uygulamayı İndir / Kur</button>
 </div>
 
 <div class="container">
@@ -238,6 +238,34 @@ function calcLove() {
   r.innerHTML = '<strong>💘 ' + n1 + ' & ' + n2 + ' Aşk Uyumu: %' + score + '</strong><br><br>İkinizin enerjisi birbirini harika tamamlıyor!';
   r.style.display = 'block';
 }
+</script>
+
+<script>
+window.addEventListener("DOMContentLoaded", function(){
+  const butonlar = Array.from(document.querySelectorAll("button, .tab, .nav-btn, [data-tab]"));
+  const paneller = Array.from(document.querySelectorAll(".tab-content, .panel, .section, [id^='tab-'], [id^='sec-']"));
+  if (butonlar.length && paneller.length) {
+    butonlar.forEach((btn, idx) => {
+      if (btn.textContent && (btn.textContent.includes("Rüya") || btn.textContent.includes("Burç") || btn.textContent.includes("Kahve") || btn.textContent.includes("Mesaj") || btn.textContent.includes("Aşk"))) {
+        btn.style.cursor = "pointer";
+        btn.addEventListener("click", function(e){
+          e.preventDefault();
+          const hedefId = btn.getAttribute("data-tab") || btn.getAttribute("data-target");
+          paneller.forEach(p => p.style.display = "none");
+          butonlar.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (hedefId && document.getElementById(hedefId)) {
+            document.getElementById(hedefId).style.display = "block";
+          } else {
+            const tabBtns = butonlar.filter(b => b.textContent && (b.textContent.includes("Rüya Tabiri") || b.textContent.includes("Günlük Burç") || b.textContent.includes("Kahve Falı") || b.textContent.includes("Hazır Mesajlar") || b.textContent.includes("Aşk Uyumu")));
+            const sira = tabBtns.indexOf(btn);
+            if (sira >= 0 && paneller[sira]) paneller[sira].style.display = "block";
+          }
+        });
+      }
+    });
+  }
+});
 </script>
 </body>
 </html>"""
