@@ -1,7 +1,7 @@
 import os, http.server, socketserver
 PORT = int(os.environ.get("PORT", 10000))
 HTML = r"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R?ya, Bur?, Fal & Mesaj D?nyas? PRO ULTRA</title>
+<title>Rüya, Burç, Fal & Mesaj Dünyası PRO</title>
 <meta name="google-adsense-account" content="ca-pub-1891402470652561">
 <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
 <style>
@@ -34,7 +34,7 @@ textarea,input[type="text"],select{width:100%;padding:11px;border-radius:12px;bo
 <button type="button" onclick="renkDegis()" style="background:#8b5cf6;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:12px;cursor:pointer">🎨 Arka Plan</button>
 <button type="button" onclick="alert('Taray?c? men?s?nden Ana Ekrana Ekle diyerek telefonunuza uygulama gibi kurabilirsiniz!')" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:12px;cursor:pointer">⬇️ Uygulamayı İndir / Kur</button>
 </div></div>
-<div class="hero"><h1 style="margin:0 0 6px 0;font-size:24px">? R?ya, Bur?, Fal &amp; Mesaj D?nyas? PRO</h1><p style="margin:0;font-size:13px">Rüyanı yorumla, günlük burcunu oku, kahve falına bak, Cuma &amp; Günaydın mesajlarını tek tıkla WhatsApp'ta paylaş!</p></div>
+<div class="hero"><h1 style="margin:0 0 6px 0;font-size:24px">✨ Rüya, Burç, Fal & Mesaj Dünyası PRO</h1><p style="margin:0;font-size:13px">Rüyanı yorumla, günlük burcunu oku, kahve falına bak, Cuma &amp; Günaydın mesajlarını tek tıkla WhatsApp'ta paylaş!</p></div>
 <div class="tabs">
 <button type="button" class="tb on" onclick="ac(0,this)">🌙 Rüya Tabiri</button>
 <button type="button" class="tb" onclick="ac(1,this)">♈ Günlük Burç</button>
