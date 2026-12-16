@@ -211,11 +211,12 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(res))); self.end_headers(); self.wfile.write(res); return
 
 
+
 def uyanik_tut():
     siteler = [
         "https://yasam-mesaj-portali." + "https://onrender.com",
-        "https://nobetci-eczane-0oko." + "https://onrender.com",
-        "https://akaryakit-hal-canli." + "https://onrender.com"
+        "https://nobetci-eczane-0oko." + "onrender.com/",
+        "https://akaryakit-hal-canli." + "onrender.com/"
     ]
     while True:
         time.sleep(540)
