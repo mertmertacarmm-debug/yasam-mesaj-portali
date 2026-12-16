@@ -65,7 +65,7 @@ const TM=["linear-gradient(-45deg,#0f172a,#3b0764,#1e1b4b,#831843,#064e3b)","lin
 function renkDegis(){ti=(ti+1)%TM.length;document.body.style.background=TM[ti];document.body.style.backgroundSize="400% 400%";}
 const cv=document.getElementById("fx"),cx=cv.getContext("2d");let W=cv.width=innerWidth,H=cv.height=innerHeight;
 onresize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};
-const RK=["#ec4899","#a855f7","#38bdf8","#22c55e","#f59e0b","#f43f5e"],SM=["\u2648","\u2649","\u264a","\u264b","\u264c","\u264d","\u264e","\u264f","\u2650","\u2651","\u2652","\u2653","\u2728","\u2764\ufe0f","\U0001f319"];
+const RK=["#ec4899","#a855f7","#38bdf8","#22c55e","#f59e0b","#f43f5e"],SM=["\u2648","\u2649","\u264a","\u264b","\u264c","\u264d","\u264e","\u264f","\u2650","\u2651","\u2652","\u2653","\u2728","\u2764\ufe0f","\🌙"];
 const ds=Array.from({length:34},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vy:.7+Math.random()*1.5,r:5+Math.random()*8,c:RK[i%RK.length],t:i%2,s:SM[i%SM.length]}));
 const pt=[];
 document.addEventListener("pointerdown",e=>{for(let i=0;i<24;i++){const a=Math.PI*2*i/24,v=2+Math.random()*5;pt.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:RK[i%RK.length]});}});
@@ -78,8 +78,8 @@ const BC=[["♈ Koç","Enerjin zirvede! Yeni bir ad?m atmak i?in harika bir g?n.
 const bg=document.getElementById("bg");BC.forEach(([a,y])=>{const b=document.createElement("button");b.type="button";b.className="bb";b.textContent=a;b.onclick=()=>{const o=document.getElementById("bo");o.style.display="block";o.innerHTML="<strong style='color:#38bdf8'>"+a+" - G?nl?k Yorum:</strong><br>"+y;};bg.appendChild(b);});
 function fb(){const f=["? Fincan ortas?nda ayd?nl?k uzun bir yol ve y?ld?z var! Bekledi?in haber kap?da.","? Fincan kenar?nda ku? g?r?n?yor; uzaktan sevin?li bir telefon gelecek.","? Taba🌹nda berrak akarsu ve kalp var; günül ve k?smet kap?lar?n a🌹l?yor."];const o=document.getElementById("fo");o.style.display="block";o.textContent=f[Math.floor(Math.random()*f.length)];}
 const MS={
-"\U0001f54c Hay\u0131rl\u0131 Cumalar":[
-"Rabbim bu m\u00fcbarek Cuma g\u00fcn\u00fc h\u00fcrmetine hay\u0131rl\u0131 dualar\u0131m\u0131z\u0131 kabul eylesin. Cuman\u0131z m\u00fcbarek olsun \U0001f54c\U0001f932",
+"\🕌 Hay\u0131rl\u0131 Cumalar":[
+"Rabbim bu m\u00fcbarek Cuma g\u00fcn\u00fc h\u00fcrmetine hay\u0131rl\u0131 dualar\u0131m\u0131z\u0131 kabul eylesin. Cuman\u0131z m\u00fcbarek olsun \🕌\U0001f932",
 "G\u00f6n\u00fcller duada birle\u015fince Cumalar g\u00fczelle\u015fir. Evinize bereket, kalbinize huzur dolsun. Hay\u0131rl\u0131 Cumalar \U0001f339"
 ],
 "\u2600\ufe0f G\u00fcnayd\u0131n":[
@@ -87,15 +87,15 @@ const MS={
 "Sabah\u0131n \u0131\u015f\u0131\u011f\u0131 g\u00f6nl\u00fcne do\u011fsun, bug\u00fcn tuttu\u011fun her i\u015f rast gitsin. G\u00fcnayd\u0131n! \U0001f33c"
 ],
 "\u2728 Kandil & Bayram":[
-"Bu m\u00fcbarek gecenin feyzi \u00fczerinize olsun, dualar\u0131n\u0131z kabul olsun. Hay\u0131rl\u0131 Kandiller \U0001f54c\u2728",
+"Bu m\u00fcbarek gecenin feyzi \u00fczerinize olsun, dualar\u0131n\u0131z kabul olsun. Hay\u0131rl\u0131 Kandiller \🕌\u2728",
 "Sevdiklerinizle sa\u011fl\u0131k ve huzur dolu nice bayramlara. \u0130yi Bayramlar \U0001f36c\U0001f338"
 ],
 "\u2764\ufe0f Sevgili & A\u015fk":[
 "Sen benim her sabah uyand\u0131\u011f\u0131mda \u015f\u00fckretti\u011fim en g\u00fczel sebebimsin. Seni \u00e7ok seviyorum \u2764\ufe0f",
 "G\u00f6zlerine bakt\u0131\u011f\u0131mda d\u00fcnyadaki t\u00fcm yorgunlu\u011fum bitiyor. \u0130yi ki vars\u0131n \u2764\ufe0f\u2728"
 ],
-"\U0001f319 \u0130yi Geceler":[
-"G\u00fcn\u00fcn yorgunlu\u011fu geride kals\u0131n, y\u0131ld\u0131zlar uykuna e\u015flik etsin. \u0130yi geceler \U0001f319\u2728",
+"\🌙 \u0130yi Geceler":[
+"G\u00fcn\u00fcn yorgunlu\u011fu geride kals\u0131n, y\u0131ld\u0131zlar uykuna e\u015flik etsin. \u0130yi geceler \🌙\u2728",
 "Huzur dolu bir uyku ve tatl\u0131 r\u00fcyalar seninle olsun. Allah rahatl\u0131k versin, iyi geceler \U0001f30c\U0001f4ab"
 ]
 };
