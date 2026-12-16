@@ -50,13 +50,27 @@ textarea,input[type="text"],select{width:100%;padding:11px;border-radius:12px;bo
 <div class="pn" id="p1"><h2 style="margin-top:0">♈ 12 Günlük Burç Yorumu</h2><div class="bg" id="bg"></div><div class="out" id="bo"></div></div>
 <div class="pn" id="p2"><h2 style="margin-top:0">☕ Canlı Kahve Falı</h2><input type="file" accept="image/*" style="margin-bottom:10px;color:#fff"><input type="text" id="fn" value="Genel & Aşk"><button type="button" class="ab" onclick="fb()">☕ Fincanımı Yorumla</button><div class="out" id="fo"></div></div>
 <div class="pn" id="p3"><h2 style="margin-top:0">💌 Hazır Mesajlar (Cuma, Günaydın, Aşk)</h2><div class="row" id="mk"></div><div id="ml"></div></div>
+<div class="pn" id="p5"><h2 style="margin-top:0">😂 Günün Esprisi &amp; Sesli Spiker</h2>
+<div id="espriKutu" style="padding:15px;border-radius:14px;background:#090d16;border:1.5px solid #f59e0b;font-size:15px;line-height:1.6;margin-bottom:12px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="ab" style="flex:1;min-width:140px" onclick="yeniEspri()">🎲 Yeni Espri</button>
+<button type="button" class="ab" style="flex:1;min-width:140px;background:linear-gradient(90deg,#f59e0b,#ef4444)" onclick="spikerOku(document.getElementById('espriKutu').innerText)">🎙️ Spiker Okusun</button>
+<button type="button" class="ab" style="flex:1;min-width:120px;background:#3b82f6" onclick="espriWa()">💬 WhatsApp</button>
+</div></div>
 <div class="pn" id="p4"><h2 style="margin-top:0">❤️ Aşk Uyumu Hesaplayıcı</h2><input type="text" id="a1" placeholder="Senin Adın..."><input type="text" id="a2" placeholder="Sevdiğinin Adı..."><button type="button" class="ab" onclick="ah()">❤️ Aşk Uyumunu Hesapla</button><div class="out" id="ao"></div></div>
 </div>
 <footer style="margin-top:16px;padding:12px;background:rgba(15,23,42,.85);border:1px solid #334155;border-radius:14px;text-align:center;font-size:12px;color:#94a3b8">Rüya, Burç, Fal &amp; Mesaj Pro &bull; Hakkımızda &bull; Gizlilik Politikası &bull; İletişim: mertmertacar403@gmail.com</footer>
 </div>
 <div class="rd"><div class="ri">
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong style="color:#f472b6">📻 RADYO:</strong>
-<select id="rs" onchange="rd()"><option value="https://streamtheworld.com">JoyTürk</option><option value="https://streamtheworld.com">Süper FM</option><option value="https://streamtheworld.com">Joy FM</option></select>
+<select id="rs" onchange="rd()">
+<option value="https://streamtheworld.com">JoyTürk (Slow)</option>
+<option value="https://streamtheworld.com">Süper FM (Pop)</option>
+<option value="https://radyo-dinle.tc">Slow Türk</option>
+<option value="https://radyotvonline.com">Kral Pop</option>
+<option value="https://radyofenomen.com">Radyo Fenomen</option>
+<option value="https://streamtheworld.com">Joy FM</option>
+</select>
 <button type="button" id="rp" onclick="rt()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:5px 12px;font-weight:800;cursor:pointer">▶ Dinle</button></div>
 <div style="display:flex;align-items:center;gap:6px"><span>🌹</span><input type="range" min="0" max="100" value="80" oninput="document.getElementById('au').volume=this.value/100" style="width:65px"></div>
 </div><audio id="au"></audio></div>
