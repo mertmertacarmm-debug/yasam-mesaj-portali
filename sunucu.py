@@ -1,3 +1,4 @@
+import threading, time
 ﻿import http.server, socketserver, os, urllib.parse, urllib.request, re, html, json, random
 
 PORT = int(os.environ.get("PORT", 10000))
@@ -185,6 +186,8 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         p = urllib.parse.urlparse(self.path)
         qs = urllib.parse.parse_qs(p.query)
+        if p.path == "/ping":
+            self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers(); self.wfile.write(b"OK"); return
         if p.path == "/api/ruya":
 
             res = json.dumps(canli_ruya_ara(qs.get("q", [""])[0].strip(), qs.get("harf", [""])[0].strip()), ensure_ascii=False).encode("utf-8")
@@ -206,6 +209,23 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(uzunluk).decode("utf-8"))
             res = json.dumps(ai_sor(body.get("sistem", ""), body.get("soru", "")), ensure_ascii=False).encode("utf-8")
             self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(res))); self.end_headers(); self.wfile.write(res); return
+
+
+def uyanik_tut():
+    siteler = [
+        "https://yasam-mesaj-portali." + "https://onrender.com",
+        "https://nobetci-eczane-0oko." + "https://onrender.com",
+        "https://akaryakit-hal-canli." + "https://onrender.com"
+    ]
+    while True:
+        time.sleep(540)
+        for u in siteler:
+            try:
+                urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "KeepAliveBot/1.0"}), timeout=10).read(64)
+            except Exception:
+                pass
+
+threading.Thread(target=uyanik_tut, daemon=True).start()
 
 socketserver.ThreadingTCPServer.allow_reuse_address = True
 with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), H) as s:
