@@ -4,7 +4,7 @@ import socketserver
 
 PORT = int(os.environ.get("PORT", 8090))
 
-HTML = r"""<!DOCTYPE html>
+HTML = r'''<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
@@ -268,7 +268,7 @@ window.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 </body>
-</html>"""
+</html>'''
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         yol = self.path.split('?')[0]
