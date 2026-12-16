@@ -1,7 +1,6 @@
-import os, urllib.parse, urllib.request, re, html, json, random, threading, time
-from flask import Flask, request, jsonify, send_from_directory
+import http.server, socketserver, os, urllib.parse, urllib.request, re, html, json, random, threading, time
 
-app = Flask(__name__, static_folder=".")
+PORT = int(os.environ.get("PORT", 10000))
 RUYA_BASE = "https://www." + "ruyatabirleri.com"
 
 def slugify(tr):
@@ -16,24 +15,15 @@ def fetch_url(u):
 def temizle(s):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(s))).strip()
 
-@app.route("/ping")
-def ping():
-    return "OK", 200
-
-@app.route("/api/iller")
-def api_iller():
+def tum_illeri_getir():
     try:
         u = bytes.fromhex("68747470733a2f2f7475726b6979656170692e6465762f6170692f76312f70726f76696e636573").decode()
         j = json.loads(fetch_url(u))
-        return jsonify({"ok": True, "iller": {p["name"]: sorted([d["name"] for d in p.get("districts", [])]) for p in j.get("data", [])}})
+        return {"ok": True, "iller": {p["name"]: sorted([d["name"] for d in p.get("districts", [])]) for p in j.get("data", [])}}
     except Exception as e:
-        return jsonify({"ok": False, "err": str(e)})
+        return {"ok": False, "err": str(e)}
 
-@app.route("/api/ezan")
-def api_ezan():
-    il = request.args.get("il", "").strip()
-    ilce = request.args.get("ilce", "").strip()
-    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
+def ezan_getir(il="", ilce="", ip=""):
     try:
         if not il and ip and ip not in ("127.0.0.1", "::1"):
             try:
@@ -49,14 +39,11 @@ def api_ezan():
         adres = f"{ilce}, {il}, Turkey" if (ilce and ilce != "Merkez" and ilce.lower() != il.lower()) else f"{il}, Turkey"
         u_al = bytes.fromhex("68747470733a2f2f6170692e616c616468616e2e636f6d2f76312f74696d696e67734279416464726573733f616464726573733d").decode() + urllib.parse.quote(adres) + "&method=13"
         t = json.loads(fetch_url(u_al))["data"]["timings"]
-        return jsonify({"ok": True, "konum": f"{ilce} / {il}" if ilce and ilce.lower() != il.lower() else il, "il": il, "ilce": ilce, "vakitler": {"İmsak": t["Fajr"][:5], "Güneş": t["Sunrise"][:5], "Öğle": t["Dhuhr"][:5], "İkindi": t["Asr"][:5], "Akşam": t["Maghrib"][:5], "Yatsı": t["Isha"][:5]}})
+        return {"ok": True, "konum": f"{ilce} / {il}" if ilce and ilce.lower() != il.lower() else il, "il": il, "ilce": ilce, "vakitler": {"İmsak": t["Fajr"][:5], "Güneş": t["Sunrise"][:5], "Öğle": t["Dhuhr"][:5], "İkindi": t["Asr"][:5], "Akşam": t["Maghrib"][:5], "Yatsı": t["Isha"][:5]}}
     except Exception as e:
-        return jsonify({"ok": False, "err": str(e)})
+        return {"ok": False, "err": str(e)}
 
-@app.route("/api/ruya")
-def api_ruya():
-    q = request.args.get("q", "").strip()
-    harf = request.args.get("harf", "").strip()
+def canli_ruya_ara(q, harf=""):
     try:
         temiz_q = re.sub(r'\b(rüyamda|ruyamda|gördüm|gordüm|görmek|gormek|olduğunu|oldugunu|bir|ve)\b', '', (harf or q).lower()).strip() or (harf or q).strip()
         adaylar = [f"{RUYA_BASE}/{slugify('ruyada-' + temiz_q + '-gormek')}.html", f"{RUYA_BASE}/ruyada-{slugify(temiz_q)}.html"]
@@ -78,36 +65,24 @@ def api_ruya():
                 if not ps: continue
                 alts = re.findall(r'<h[23][^>]*>(.*?)</h[23]>\s*<p[^>]*>(.*?)</p>', detay, re.S)
                 alt_list = [[temizle(hb), temizle(pb)] for hb, pb in alts[:8] if len(temizle(hb)) > 4 and len(temizle(pb)) > 35 and "gizlilik" not in temizle(hb).lower()]
-                return jsonify({"ok": True, "baslik": baslik, "ana": " ".join(ps[:2]), "alt": alt_list, "benzer": benzer[:10]})
+                return {"ok": True, "baslik": baslik, "ana": " ".join(ps[:2]), "alt": alt_list, "benzer": benzer[:10]}
             except Exception:
                 continue
-        return jsonify({"ok": False, "q": q})
+        return {"ok": False, "q": q}
     except Exception as e:
-        return jsonify({"ok": False, "q": q, "err": str(e)})
+        return {"ok": False, "q": q, "err": str(e)}
 
-@app.route("/api/ai", methods=["POST"])
-def api_ai():
-    body = request.get_json(silent=True) or {}
+def ai_sor(sistem, kullanici):
     try:
         u1 = bytes.fromhex("68747470733a2f2f746578742e706f6c6c696e6174696f6e732e61692f6f70656e6169").decode()
-        payload = json.dumps({"model": "openai", "messages": [{"role": "system", "content": body.get("sistem", "") + " Sadece akıcı Türkçe yaz, ** kullanma."}, {"role": "user", "content": body.get("soru", "")}], "seed": random.randint(1, 99999)}).encode("utf-8")
+        payload = json.dumps({"model": "openai", "messages": [{"role": "system", "content": sistem + " Sadece akıcı Türkçe yaz, ** kullanma."}, {"role": "user", "content": kullanici}], "seed": random.randint(1, 99999)}).encode("utf-8")
         req = urllib.request.Request(u1, data=payload, headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
         j = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8", "ignore"))
         txt = j["choices"][0]["message"]["content"].strip()
-        if len(txt) > 30: return jsonify({"ok": True, "cevap": txt})
+        if len(txt) > 30: return {"ok": True, "cevap": txt}
     except Exception:
         pass
-    return jsonify({"ok": False})
-
-@app.route("/")
-def index():
-    return send_from_directory(".", "index.html")
-
-@app.route("/<path:dosya>")
-def statik(dosya):
-    if os.path.isfile(dosya):
-        return send_from_directory(".", dosya)
-    return "Not Found", 404
+    return {"ok": False}
 
 def uyanik_tut():
     siteler = [
@@ -125,5 +100,30 @@ def uyanik_tut():
 
 threading.Thread(target=uyanik_tut, daemon=True).start()
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
+class H(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        p = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(p.query)
+        if p.path == "/ping":
+            self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers(); self.wfile.write(b"OK"); return
+        if p.path == "/api/iller":
+            res = json.dumps(tum_illeri_getir(), ensure_ascii=False).encode("utf-8")
+        elif p.path == "/api/ezan":
+            ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
+            res = json.dumps(ezan_getir(qs.get("il", [""])[0].strip(), qs.get("ilce", [""])[0].strip(), ip), ensure_ascii=False).encode("utf-8")
+        elif p.path == "/api/ruya":
+            res = json.dumps(canli_ruya_ara(qs.get("q", [""])[0].strip(), qs.get("harf", [""])[0].strip()), ensure_ascii=False).encode("utf-8")
+        else:
+            return super().do_GET()
+        self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(res))); self.end_headers(); self.wfile.write(res)
+    def do_POST(self):
+        if self.path == "/api/ai":
+            uzunluk = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(uzunluk).decode("utf-8"))
+            res = json.dumps(ai_sor(body.get("sistem", ""), body.get("soru", "")), ensure_ascii=False).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(res))); self.end_headers(); self.wfile.write(res); return
+
+socketserver.ThreadingTCPServer.allow_reuse_address = True
+with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), H) as s:
+    print(f"SUNUCU HAZIR: http://localhost:{PORT}")
+    s.serve_forever()
