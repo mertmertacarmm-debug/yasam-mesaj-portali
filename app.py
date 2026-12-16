@@ -29,7 +29,7 @@ textarea,input[type="text"],select{width:100%;padding:11px;border-radius:12px;bo
 .ri{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px}
 .ri select{width:auto;margin:0;padding:5px 8px;font-size:12px}
 </style></head><body><canvas id="fx"></canvas><div class="w">
-<div class="top"><div>🌹 <strong>R?ya, Bur?, Fal &amp; Mesaj PRO ULTRA</strong></div>
+<div class="top"><div>🌹 <strong>Rüya, Burç, Fal &amp; Mesaj PRO ULTRA</strong></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button type="button" onclick="renkDegis()" style="background:#8b5cf6;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:12px;cursor:pointer">🎨 Arka Plan</button>
 <button type="button" onclick="alert('Taray?c? men?s?nden Ana Ekrana Ekle diyerek telefonunuza uygulama gibi kurabilirsiniz!')" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:12px;cursor:pointer">⬇️ Uygulamayı İndir / Kur</button>
