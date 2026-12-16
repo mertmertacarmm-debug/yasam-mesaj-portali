@@ -41,6 +41,7 @@ textarea,input[type="text"],select{width:100%;padding:11px;border-radius:12px;bo
 <button type="button" class="tb" onclick="ac(2,this)">☕ Kahve Falı</button>
 <button type="button" class="tb" onclick="ac(3,this)">💌 Hazır Mesajlar</button>
 <button type="button" class="tb" onclick="ac(4,this)">❤️ Aşk Uyumu</button>
+<button type="button" class="tb" onclick="ac(5,this)">😂 Espri &amp; Spiker</button>
 </div>
 <div class="card">
 <div class="pn on" id="p0"><h2 style="margin-top:0">🌙 Detaylı Rüya Tabiri</h2>
@@ -63,14 +64,7 @@ textarea,input[type="text"],select{width:100%;padding:11px;border-radius:12px;bo
 </div>
 <div class="rd"><div class="ri">
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong style="color:#f472b6">📻 RADYO:</strong>
-<select id="rs" onchange="rd()">
-<option value="https://streamtheworld.com">JoyTürk (Slow)</option>
-<option value="https://streamtheworld.com">Süper FM (Pop)</option>
-<option value="https://radyo-dinle.tc">Slow Türk</option>
-<option value="https://radyotvonline.com">Kral Pop</option>
-<option value="https://radyofenomen.com">Radyo Fenomen</option>
-<option value="https://streamtheworld.com">Joy FM</option>
-</select>
+<select id="rs" onchange="rd()"><option value="https://streamtheworld.com">JoyTürk</option><option value="https://streamtheworld.com">Süper FM</option><option value="https://streamtheworld.com">Joy FM</option><option value="https://streamtheworld.com">Metro FM</option><option value="https://streamtheworld.com">Virgin Radio</option></select>
 <button type="button" id="rp" onclick="rt()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:5px 12px;font-weight:800;cursor:pointer">▶ Dinle</button></div>
 <div style="display:flex;align-items:center;gap:6px"><span>🌹</span><input type="range" min="0" max="100" value="80" oninput="document.getElementById('au').volume=this.value/100" style="width:65px"></div>
 </div><audio id="au"></audio></div>
@@ -119,6 +113,13 @@ Object.keys(MS).forEach(k=>{const b=document.createElement("button");b.type="but
 function ah(){const x=(document.getElementById("a1").value||"").trim(),y=(document.getElementById("a2").value||"").trim();if(!x||!y)return alert("?ki ismi de yaz?n!");const s=79+((x.length*7+y.length*13)%21);const o=document.getElementById("ao");o.style.display="block";o.innerHTML=`<strong style="color:#f472b6;font-size:18px">🌹 %${s} M?kemmel Uyum!</strong><br>${x} ve ${y} aras?ndaki enerji ?ok y?ksek! 🌹`;}
 let rc=false;function rt(){const a=document.getElementById("au"),b=document.getElementById("rp");if(!rc){a.src=document.getElementById("rs").value;a.play().then(()=>{rc=true;b.textContent="⏸ Durdur";b.style.background="#ef4444";b.style.color="#fff";}).catch(()=>alert("Ba?ka kanal se?in."));}else{a.pause();rc=false;b.textContent="▶ Dinle";b.style.background="#22c55e";b.style.color="#052e16";}}
 function rd(){if(rc){rc=false;rt();}}
+</script><script>
+function spiker(tx){if(!('speechSynthesis'in window))return alert('Tarayıcı ses desteklemiyor');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((tx||'').replace(/[^a-zA-Z0-9À-ſ\s.,!?%]/g,''));u.lang='tr-TR';speechSynthesis.speak(u);}
+['ro','bo','fo','ao'].forEach(id=>{const e=document.getElementById(id);if(e&&!document.getElementById('sb_'+id)){const b=document.createElement('button');b.id='sb_'+id;b.type='button';b.textContent='🎙️ Sesli Dinle';b.style.cssText='margin-top:8px;background:#f59e0b;color:#052e16;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer';b.onclick=()=>spiker(e.innerText);e.parentNode.insertBefore(b,e.nextSibling);}});
+const KB={"Koç":"Bugün yine haklısın ama kimseye anlatamıyorsun, bir çay iç sakinleş!","Boğa":"Akşam ne yesem diye düşünmekten işe odaklanamıyorsun!","İkizler":"Sabah başka akşam başka karar alıyorsun, içindeki iki kişi anlaşırsa süper!","Yengeç":"Geçen yılki olayı hatırlayıp triplere girme, gül geç!","Aslan":"Aynada yine bir dünya starı görüyorsun, ışığın göz alıyor!","Başak":"Her şeyi düzeltmeye çalışma, biraz dağınık kalsın!","Terazi":"Ne giyeceğine karar verene kadar akşam olabilir!","Akrep":"Dedektiflik modun yine açık ama fazla kurcalama, keyfine bak!","Yay":"Aklın yine tatilde ve gezmekte!","Oğlak":"Çalışmaktan başını kaldırmıyorsun, biraz dinlen!","Kova":"Uzaylılar gelse ilk seninle sohbet eder, fikirlerin çılgınca!","Balık":"Hayal dünyasında yine Oscar'lık film çekiyorsun!"};
+document.querySelectorAll('#bg .bb').forEach(b=>{const o=b.onclick;b.onclick=()=>{if(o)o();const out=document.getElementById('bo');for(const[k,v]of Object.entries(KB))if(b.textContent.includes(k))out.innerHTML+='<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #475569;color:#fbbf24"><strong>🤣 Komik Yorum:</strong> '+v+'</div>';};});
+const ES=["😂 Adamın biri güneşte yanmış, ayda düz!","😂 Geçen gün taksi çevirdim, hâlâ dönüyor!","😂 Yıkanan tona ne denir? Washington!","😂 Sinemada on dakika ara dedi, aradım açmadı!","😂 Bugün çok çalıştım yoruldum... Neyse ki 5 dakika sürdü!"];let ei=0;
+function ye(){ei=(ei+1)%ES.length;document.getElementById('ek').textContent=ES[ei];}
 </script></body></html>"""
 
 class H(http.server.BaseHTTPRequestHandler):
